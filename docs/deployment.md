@@ -67,4 +67,4 @@ npx nitro deploy --prebuilt
 
 ## Node.js Version
 
-Ensure your CI and deployment environments use **Node.js 20+** (Node **22** is pinned in [`.nvmrc`](../.nvmrc)).
+Ensure your CI and deployment environments use **Node.js 20+** (Node **24** is pinned in [`.nvmrc`](../.nvmrc)).

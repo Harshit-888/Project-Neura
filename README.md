@@ -122,7 +122,7 @@ For a deeper look at SSR middleware, error boundaries, and OKLCH design tokens, 
 
 ### Prerequisites
 
-- **Node.js** `>= 20` (`22` recommended — defined in [`.nvmrc`](.nvmrc))
+- **Node.js** `>= 20` (`24` recommended — defined in [`.nvmrc`](.nvmrc))
 - **npm** `>= 10`
 
 ### Installation & Local Development

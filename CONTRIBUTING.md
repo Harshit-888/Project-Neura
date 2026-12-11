@@ -19,7 +19,7 @@ This project adheres to the [Contributor Covenant Code of Conduct](CODE_OF_CONDU
 
 ### Prerequisites
 
-- **Node.js** `>= 20` (LTS `22` recommended — see `.nvmrc`)
+- **Node.js** `>= 20` (LTS `24` recommended — see `.nvmrc`)
 - **npm** `>= 10`
 - **Git**
 
