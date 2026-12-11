@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" fill="none">
+  <defs>
+    <linearGradient id="bg-light" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fcf9f4" />
+      <stop offset="50%" stop-color="#f7f2ea" />
+      <stop offset="100%" stop-color="#f5f8f6" />
+    </linearGradient>
+    <radialGradient id="orb-apricot-l" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(210 60) rotate(35) scale(360 220)">
+      <stop offset="0%" stop-color="#f4a86c" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#f4a86c" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orb-pistachio-l" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(990 280) rotate(-25) scale(380 240)">
+      <stop offset="0%" stop-color="#69c6a6" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#69c6a6" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="brand-grad-l" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ea8d44" />
+      <stop offset="52%" stop-color="#e5b44c" />
+      <stop offset="100%" stop-color="#3ab58d" />
+    </linearGradient>
+    <linearGradient id="title-grad-l" x1="0" y1="0" x2="460" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1b1612" />
+      <stop offset="65%" stop-color="#b9561b" />
+      <stop offset="100%" stop-color="#1e8061" />
+    </linearGradient>
+    <linearGradient id="bar-grad-l" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e5843b" />
+      <stop offset="100%" stop-color="#2fa780" />
+    </linearGradient>
+    <pattern id="grid-light" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#181411" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+    <clipPath id="frame-clip-l">
+      <rect x="1" y="1" width="1198" height="338" rx="20" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame-clip-l)">
+    <rect width="1200" height="340" fill="url(#bg-light)" />
+    <rect width="1200" height="340" fill="url(#grid-light)" />
+    <rect width="1200" height="340" fill="url(#orb-apricot-l)" />
+    <rect width="1200" height="340" fill="url(#orb-pistachio-l)" />
+
+    <line x1="120" y1="1.5" x2="1080" y2="1.5" stroke="url(#brand-grad-l)" stroke-opacity="0.55" stroke-width="2" />
+
+    <!-- Left Brand Lockup -->
+    <g transform="translate(64, 58)">
+      <rect x="0" y="0" width="332" height="28" rx="14" fill="#ffffff" stroke="#e4dbd0" />
+      <circle cx="16" cy="14" r="3.5" fill="#d97530" />
+      <text x="28" y="18" fill="#5b5046" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.4">RANDOM FOREST ML · TANSTACK START</text>
+
+      <g transform="translate(0, 48)">
+        <rect x="0" y="2" width="64" height="64" rx="16" fill="url(#brand-grad-l)" />
+        <g transform="translate(14, 16) scale(1.5)" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M12 18V5" />
+          <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" />
+          <path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5" />
+          <path d="M17.997 5.125a4 4 0 0 1 2.526 5.77" />
+          <path d="M18 18a4 4 0 0 0 2-7.464" />
+          <path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517" />
+          <path d="M6 18a4 4 0 0 1-2-7.464" />
+          <path d="M6.003 5.125a4 4 0 0 0-2.526 5.77" />
+        </g>
+
+        <text x="84" y="45" fill="url(#title-grad-l)" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="48" font-weight="700" letter-spacing="-1.2">Project-Neura</text>
+        <text x="86" y="70" fill="#5f554c" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="400">AI-Based Student Performance Prediction &amp; Study Coach</text>
+      </g>
+
+      <g transform="translate(0, 162)">
+        <rect x="0" y="0" width="160" height="58" rx="12" fill="#ffffff" fill-opacity="0.9" stroke="#e4dbd0" />
+        <text x="16" y="25" fill="#c96523" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700">~70%</text>
+        <text x="16" y="44" fill="#6f6459" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.2">MODEL ACCURACY</text>
+
+        <rect x="174" y="0" width="160" height="58" rx="12" fill="#ffffff" fill-opacity="0.9" stroke="#e4dbd0" />
+        <text x="190" y="25" fill="#a87018" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700">3 Features</text>
+        <text x="190" y="44" fill="#6f6459" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.2">REAL-TIME INPUTS</text>
+
+        <rect x="348" y="0" width="160" height="58" rx="12" fill="#ffffff" fill-opacity="0.9" stroke="#e4dbd0" />
+        <text x="364" y="25" fill="#1d8563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700">10K</text>
+        <text x="364" y="44" fill="#6f6459" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.2">TRAINING SAMPLES</text>
+      </g>
+    </g>
+
+    <!-- Right Preview Card -->
+    <g transform="translate(730, 44)">
+      <rect x="0" y="0" width="406" height="252" rx="18" fill="#ffffff" fill-opacity="0.95" stroke="#e4dbd0" />
+      <text x="24" y="30" fill="#6f6459" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="1.8">LIVE INFERENCE PREVIEW</text>
+      <circle cx="378" cy="26" r="4" fill="#239671" />
+
+      <text x="24" y="88" fill="#1b1612" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="52" font-weight="700">84</text>
+      <text x="92" y="86" fill="#776c61" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">/ 100</text>
+
+      <rect x="190" y="48" width="88" height="54" rx="10" fill="#fdf7f1" stroke="#e5843b" stroke-opacity="0.45" />
+      <text x="204" y="74" fill="#c96523" font-family="ui-sans-serif, sans-serif" font-size="22" font-weight="700">A</text>
+      <text x="204" y="92" fill="#6f6459" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1">GRADE</text>
+
+      <rect x="290" y="48" width="92" height="54" rx="10" fill="#f2faf6" stroke="#2fa780" stroke-opacity="0.45" />
+      <text x="304" y="74" fill="#1d8563" font-family="ui-sans-serif, sans-serif" font-size="22" font-weight="700">76%</text>
+      <text x="304" y="92" fill="#6f6459" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1">CERTAINTY</text>
+
+      <g transform="translate(24, 126)">
+        <text x="0" y="10" fill="#3a322b" font-family="ui-sans-serif, sans-serif" font-size="11">Self-Study Hours</text>
+        <text x="358" y="10" text-anchor="end" fill="#c96523" font-family="ui-monospace, monospace" font-size="11">20 hrs</text>
+        <rect x="0" y="18" width="358" height="6" rx="3" fill="#e9e2d8" />
+        <rect x="0" y="18" width="179" height="6" rx="3" fill="url(#bar-grad-l)" />
+
+        <text x="0" y="48" fill="#3a322b" font-family="ui-sans-serif, sans-serif" font-size="11">Attendance Rate</text>
+        <text x="358" y="48" text-anchor="end" fill="#c96523" font-family="ui-monospace, monospace" font-size="11">85%</text>
+        <rect x="0" y="56" width="358" height="6" rx="3" fill="#e9e2d8" />
+        <rect x="0" y="56" width="250" height="6" rx="3" fill="url(#bar-grad-l)" />
+
+        <text x="0" y="86" fill="#3a322b" font-family="ui-sans-serif, sans-serif" font-size="11">Class Participation</text>
+        <text x="358" y="86" text-anchor="end" fill="#c96523" font-family="ui-monospace, monospace" font-size="11">7 / 10</text>
+        <rect x="0" y="94" width="358" height="6" rx="3" fill="#e9e2d8" />
+        <rect x="0" y="94" width="251" height="6" rx="3" fill="url(#bar-grad-l)" />
+      </g>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="20" stroke="#dfd5c8" stroke-width="1.5" />
+</svg>

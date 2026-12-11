@@ -26,9 +26,21 @@ function getRecommendations(score: number, grade: string) {
       headline: "Great job! You're doing really well.",
       body: "Your scores show strong performance. Keep it up and try to push even further.",
       items: [
-        { icon: Sparkles, title: "Try harder problems", desc: "Challenge yourself with advanced questions to keep improving." },
-        { icon: Users, title: "Help your classmates", desc: "Teaching others is one of the best ways to strengthen your own understanding." },
-        { icon: BookOpen, title: "Explore new topics", desc: "Read about related subjects to broaden your knowledge." },
+        {
+          icon: Sparkles,
+          title: "Try harder problems",
+          desc: "Challenge yourself with advanced questions to keep improving.",
+        },
+        {
+          icon: Users,
+          title: "Help your classmates",
+          desc: "Teaching others is one of the best ways to strengthen your own understanding.",
+        },
+        {
+          icon: BookOpen,
+          title: "Explore new topics",
+          desc: "Read about related subjects to broaden your knowledge.",
+        },
       ],
     };
   }
@@ -37,9 +49,21 @@ function getRecommendations(score: number, grade: string) {
       headline: "Good performance overall.",
       body: "You're on the right track. A little more focus on weak areas can make a big difference.",
       items: [
-        { icon: TrendingUp, title: "Work on weak areas", desc: "Find the topics you struggle with most and spend extra time on them." },
-        { icon: Clock, title: "Practice with time limits", desc: "Try solving problems under exam-like conditions to get faster." },
-        { icon: Zap, title: "Use active recall", desc: "Test yourself with flashcards instead of just re-reading notes." },
+        {
+          icon: TrendingUp,
+          title: "Work on weak areas",
+          desc: "Find the topics you struggle with most and spend extra time on them.",
+        },
+        {
+          icon: Clock,
+          title: "Practice with time limits",
+          desc: "Try solving problems under exam-like conditions to get faster.",
+        },
+        {
+          icon: Zap,
+          title: "Use active recall",
+          desc: "Test yourself with flashcards instead of just re-reading notes.",
+        },
       ],
     };
   }
@@ -48,9 +72,21 @@ function getRecommendations(score: number, grade: string) {
       headline: "Average score — room to grow.",
       body: "The basics are there, but a more consistent study routine would help a lot.",
       items: [
-        { icon: Clock, title: "Study a bit more", desc: "Adding even 5 extra hours of focused study per week can boost your grades." },
-        { icon: Users, title: "Get some help", desc: "A weekly tutoring session can clear up confusing topics quickly." },
-        { icon: BookOpen, title: "Go back to basics", desc: "Make sure you understand the earlier chapters before moving ahead." },
+        {
+          icon: Clock,
+          title: "Study a bit more",
+          desc: "Adding even 5 extra hours of focused study per week can boost your grades.",
+        },
+        {
+          icon: Users,
+          title: "Get some help",
+          desc: "A weekly tutoring session can clear up confusing topics quickly.",
+        },
+        {
+          icon: BookOpen,
+          title: "Go back to basics",
+          desc: "Make sure you understand the earlier chapters before moving ahead.",
+        },
       ],
     };
   }
@@ -59,9 +95,21 @@ function getRecommendations(score: number, grade: string) {
       headline: "Needs improvement.",
       body: "Your predicted score is below passing. But don't worry — with some changes, you can turn this around.",
       items: [
-        { icon: Zap, title: "Study a little every day", desc: "Even 25 minutes daily is better than cramming once a week." },
-        { icon: Users, title: "Find a study partner", desc: "Studying alone can be tough. A partner keeps you accountable." },
-        { icon: Clock, title: "Attend more classes", desc: "Just showing up regularly is the single biggest thing you can do." },
+        {
+          icon: Zap,
+          title: "Study a little every day",
+          desc: "Even 25 minutes daily is better than cramming once a week.",
+        },
+        {
+          icon: Users,
+          title: "Find a study partner",
+          desc: "Studying alone can be tough. A partner keeps you accountable.",
+        },
+        {
+          icon: Clock,
+          title: "Attend more classes",
+          desc: "Just showing up regularly is the single biggest thing you can do.",
+        },
       ],
     };
   }
@@ -69,9 +117,21 @@ function getRecommendations(score: number, grade: string) {
     headline: "Score is very low — action needed.",
     body: "This is a tough spot, but it's completely fixable. Start with the basics below.",
     items: [
-      { icon: Users, title: "Talk to your teacher", desc: "Ask for help this week. Teachers want to see you succeed." },
-      { icon: BookOpen, title: "Start from the basics", desc: "Go back to the beginning and make sure you understand each step." },
-      { icon: Clock, title: "Make a daily schedule", desc: "Set fixed study times every day and stick to them. Attend every class." },
+      {
+        icon: Users,
+        title: "Talk to your teacher",
+        desc: "Ask for help this week. Teachers want to see you succeed.",
+      },
+      {
+        icon: BookOpen,
+        title: "Start from the basics",
+        desc: "Go back to the beginning and make sure you understand each step.",
+      },
+      {
+        icon: Clock,
+        title: "Make a daily schedule",
+        desc: "Set fixed study times every day and stick to them. Attend every class.",
+      },
     ],
   };
 }
@@ -90,8 +150,12 @@ function Results() {
       <Nav />
 
       <main className="mx-auto max-w-5xl px-6 py-14">
-        <Link to="/predict" className="group focus-ring inline-flex items-center gap-2 rounded-full px-2 py-1 text-xs font-mono uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground">
-          <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1" /> New prediction
+        <Link
+          to="/predict"
+          className="group focus-ring inline-flex items-center gap-2 rounded-full px-2 py-1 text-xs font-mono uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1" />{" "}
+          New prediction
         </Link>
 
         {/* Result hero */}
@@ -101,10 +165,18 @@ function Results() {
             <div className="absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-primary/40 blur-3xl" />
           </div>
 
-          <div className="font-mono text-xs uppercase tracking-[0.3em] text-primary">// results</div>
+          <div className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
+            // results
+          </div>
 
           <div className="mt-6 grid gap-8 sm:grid-cols-3">
-            <Metric label="Predicted Score" value={`${score}`} suffix="/ 100" accent="primary" big />
+            <Metric
+              label="Predicted Score"
+              value={`${score}`}
+              suffix="/ 100"
+              accent="primary"
+              big
+            />
             <Metric label="Grade" value={grade} accent="accent" big />
             <Metric label="Confidence" value={`${confidence}%`} accent="glow" big />
           </div>
@@ -119,7 +191,9 @@ function Results() {
         <section className="mt-10">
           <div className="mb-6 flex items-end justify-between">
             <div>
-              <div className="font-mono text-xs uppercase tracking-[0.3em] text-primary">// suggestions</div>
+              <div className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
+                // suggestions
+              </div>
               <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">What you should do next</h2>
             </div>
             <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground hidden sm:block">
@@ -164,12 +238,29 @@ function Results() {
   );
 }
 
-function Metric({ label, value, suffix, big }: { label: string; value: string; suffix?: string; accent: string; big?: boolean }) {
+function Metric({
+  label,
+  value,
+  suffix,
+  big,
+}: {
+  label: string;
+  value: string;
+  suffix?: string;
+  accent: string;
+  big?: boolean;
+}) {
   return (
     <div>
-      <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{label}</div>
+      <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+        {label}
+      </div>
       <div className="mt-2 flex items-baseline gap-2">
-        <span className={`${big ? "text-6xl sm:text-7xl" : "text-4xl"} font-bold glow-text tabular-nums`}>{value}</span>
+        <span
+          className={`${big ? "text-6xl sm:text-7xl" : "text-4xl"} font-bold glow-text tabular-nums`}
+        >
+          {value}
+        </span>
         {suffix && <span className="text-sm text-muted-foreground">{suffix}</span>}
       </div>
     </div>

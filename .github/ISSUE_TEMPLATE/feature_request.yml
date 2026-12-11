@@ -1,0 +1,51 @@
+name: Feature Request
+description: Suggest an enhancement, model improvement, or new capability for Project-Neura
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We welcome thoughtful proposals for improving Project-Neura. Share the motivation and expected outcome below.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Target Area
+      options:
+        - ML Model / Inference API
+        - Prediction UI & Visualizations
+        - Study Recommendations Engine
+        - Performance & Accessibility
+        - Developer Experience / Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Motivation
+      description: What limitation or user need does this feature address?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this feature working.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Any alternative designs or workarounds you considered.
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution Interest
+      options:
+        - label: I would be interested in submitting a pull request for this feature.

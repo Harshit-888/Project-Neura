@@ -36,19 +36,11 @@ const ML_STEPS = [
 ];
 
 function predict(f: FormState) {
-  const raw =
-    20.0 +
-    f.studyHours * 1.8 +
-    f.attendance * 0.3 +
-    f.participation * 1.5;
+  const raw = 20.0 + f.studyHours * 1.8 + f.attendance * 0.3 + f.participation * 1.5;
 
   const score = Math.max(0, Math.min(100, Math.round(raw)));
 
-  const grade =
-    score >= 80 ? "A" :
-    score >= 70 ? "B" :
-    score >= 60 ? "C" :
-    score >= 50 ? "D" : "F";
+  const grade = score >= 80 ? "A" : score >= 70 ? "B" : score >= 60 ? "C" : score >= 50 ? "D" : "F";
 
   const boundaries = [50, 60, 70, 80];
   const minDist = Math.min(...boundaries.map((b) => Math.abs(score - b)));
@@ -82,7 +74,10 @@ function PredictionLoader({ result }: { result: ReturnType<typeof predict> }) {
       {/* Animated background orbs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-primary/20 blur-3xl animate-float-orb" />
-        <div className="absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-accent/20 blur-3xl animate-float-orb" style={{ animationDelay: "-3s" }} />
+        <div
+          className="absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-accent/20 blur-3xl animate-float-orb"
+          style={{ animationDelay: "-3s" }}
+        />
       </div>
 
       <div className="relative mx-auto w-full max-w-md px-6 text-center">
@@ -92,7 +87,8 @@ function PredictionLoader({ result }: { result: ReturnType<typeof predict> }) {
           <div
             className="absolute inset-0 rounded-full border-2 border-transparent"
             style={{
-              background: "conic-gradient(from 0deg, var(--neon), var(--neon-2), transparent 60%) border-box",
+              background:
+                "conic-gradient(from 0deg, var(--neon), var(--neon-2), transparent 60%) border-box",
               borderRadius: "50%",
               animation: "spin 1.2s linear infinite",
               WebkitMask: "linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0)",
@@ -112,7 +108,9 @@ function PredictionLoader({ result }: { result: ReturnType<typeof predict> }) {
           {done ? "Prediction Ready!" : "Running ML Model..."}
         </h2>
         <p className="text-sm text-muted-foreground mb-8">
-          {done ? "Your results have been computed." : "Processing your student data through the Random Forest model"}
+          {done
+            ? "Your results have been computed."
+            : "Processing your student data through the Random Forest model"}
         </p>
 
         {/* Step list */}
@@ -143,8 +141,8 @@ function PredictionLoader({ result }: { result: ReturnType<typeof predict> }) {
                     isCompleted
                       ? "text-primary line-through opacity-70"
                       : isActive
-                      ? "text-foreground font-semibold"
-                      : "text-muted-foreground"
+                        ? "text-foreground font-semibold"
+                        : "text-muted-foreground"
                   }`}
                 >
                   {s}
@@ -158,11 +156,11 @@ function PredictionLoader({ result }: { result: ReturnType<typeof predict> }) {
         <div className="h-1.5 overflow-hidden rounded-full bg-background/60">
           <div
             className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-300 ease-out"
-            style={{ width: `${((step) / (ML_STEPS.length - 1)) * 100}%` }}
+            style={{ width: `${(step / (ML_STEPS.length - 1)) * 100}%` }}
           />
         </div>
         <div className="mt-2 text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-          {Math.round(((step) / (ML_STEPS.length - 1)) * 100)}% complete
+          {Math.round((step / (ML_STEPS.length - 1)) * 100)}% complete
         </div>
 
         {/* Show predicted result preview when done */}
@@ -170,15 +168,21 @@ function PredictionLoader({ result }: { result: ReturnType<typeof predict> }) {
           <div className="mt-6 grid grid-cols-3 gap-3 animate-scale-in">
             <div className="glass rounded-xl p-3">
               <div className="text-2xl font-bold glow-text">{result.score}</div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">Score</div>
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">
+                Score
+              </div>
             </div>
             <div className="glass rounded-xl p-3">
               <div className="text-2xl font-bold text-primary">{result.grade}</div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">Grade</div>
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">
+                Grade
+              </div>
             </div>
             <div className="glass rounded-xl p-3">
               <div className="text-2xl font-bold text-accent">{result.confidence}%</div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">Confidence</div>
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">
+                Confidence
+              </div>
             </div>
           </div>
         )}
@@ -193,8 +197,7 @@ function PredictPage() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof predict> | null>(null);
 
-  const update = <K extends keyof FormState>(k: K, v: number) =>
-    setForm((s) => ({ ...s, [k]: v }));
+  const update = <K extends keyof FormState>(k: K, v: number) => setForm((s) => ({ ...s, [k]: v }));
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -220,7 +223,10 @@ function PredictPage() {
 
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute top-20 left-1/4 h-96 w-96 rounded-full bg-primary/20 blur-3xl animate-float-orb" />
-        <div className="absolute bottom-20 right-1/4 h-96 w-96 rounded-full bg-accent/20 blur-3xl animate-float-orb" style={{ animationDelay: "-6s" }} />
+        <div
+          className="absolute bottom-20 right-1/4 h-96 w-96 rounded-full bg-accent/20 blur-3xl animate-float-orb"
+          style={{ animationDelay: "-6s" }}
+        />
         <div className="absolute inset-0 grid-bg" />
       </div>
 
@@ -228,12 +234,15 @@ function PredictPage() {
 
       <main className="mx-auto max-w-6xl px-6 py-14">
         <div className="mb-10">
-          <div className="font-mono text-xs uppercase tracking-[0.3em] text-primary">// enter details</div>
+          <div className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
+            // enter details
+          </div>
           <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">
             Enter <span className="glow-text">student data</span>
           </h1>
           <p className="mt-3 max-w-xl text-muted-foreground">
-            Adjust the three sliders below to enter the student's study hours, attendance, and participation. The predicted score updates in real time.
+            Adjust the three sliders below to enter the student's study hours, attendance, and
+            participation. The predicted score updates in real time.
           </p>
         </div>
 
@@ -243,21 +252,24 @@ function PredictPage() {
               <SliderField
                 label="Weekly self-study hours"
                 unit="hrs"
-                min={0} max={40}
+                min={0}
+                max={40}
                 value={form.studyHours}
                 onChange={(v) => update("studyHours", v)}
               />
               <SliderField
                 label="Attendance percentage"
                 unit="%"
-                min={50} max={100}
+                min={50}
+                max={100}
                 value={form.attendance}
                 onChange={(v) => update("attendance", v)}
               />
               <SliderField
                 label="Class participation"
                 unit="/10"
-                min={0} max={10}
+                min={0}
+                max={10}
                 value={form.participation}
                 onChange={(v) => update("participation", v)}
               />
@@ -283,27 +295,48 @@ function PredictPage() {
 
           {/* Live preview panel */}
           <aside className="glass interactive rounded-3xl p-6 sm:p-8 h-fit lg:sticky lg:top-24">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Live preview</div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+              Live preview
+            </div>
             <div className="mt-6 flex items-baseline gap-2">
-              <span key={preview.score} className="text-7xl font-bold glow-text tabular-nums animate-scale-in inline-block">{preview.score}</span>
+              <span
+                key={preview.score}
+                className="text-7xl font-bold glow-text tabular-nums animate-scale-in inline-block"
+              >
+                {preview.score}
+              </span>
               <span className="text-sm text-muted-foreground">/ 100</span>
             </div>
-            <div className="mt-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">Predicted score</div>
+            <div className="mt-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+              Predicted score
+            </div>
 
             <div className="mt-6 grid grid-cols-2 gap-3">
               <div className="group rounded-xl border border-border bg-background/40 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-background/60">
-                <div key={preview.grade} className="text-3xl font-bold text-primary animate-scale-in">{preview.grade}</div>
-                <div className="mt-1 text-[10px] uppercase tracking-widest text-muted-foreground">Grade</div>
+                <div
+                  key={preview.grade}
+                  className="text-3xl font-bold text-primary animate-scale-in"
+                >
+                  {preview.grade}
+                </div>
+                <div className="mt-1 text-[10px] uppercase tracking-widest text-muted-foreground">
+                  Grade
+                </div>
               </div>
               <div className="group rounded-xl border border-border bg-background/40 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-background/60">
-                <div className="text-3xl font-bold text-accent tabular-nums">{preview.confidence}%</div>
-                <div className="mt-1 text-[10px] uppercase tracking-widest text-muted-foreground">Confidence</div>
+                <div className="text-3xl font-bold text-accent tabular-nums">
+                  {preview.confidence}%
+                </div>
+                <div className="mt-1 text-[10px] uppercase tracking-widest text-muted-foreground">
+                  Confidence
+                </div>
               </div>
             </div>
 
             <div className="mt-6">
               <div className="mb-2 flex justify-between text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-                <span>Model certainty</span><span>{preview.confidence}%</span>
+                <span>Model certainty</span>
+                <span>{preview.confidence}%</span>
               </div>
               <div className="h-1.5 overflow-hidden rounded-full bg-background/60">
                 <div
@@ -315,7 +348,9 @@ function PredictPage() {
 
             {/* Dataset info badge */}
             <div className="mt-6 rounded-lg border border-border/40 bg-background/30 p-3">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-1">Dataset</div>
+              <div className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-1">
+                Dataset
+              </div>
               <div className="text-xs text-muted-foreground">
                 Kaggle Student Performance · 10K records · 3 features
               </div>
@@ -330,15 +365,30 @@ function PredictPage() {
 }
 
 function SliderField({
-  label, unit, min, max, value, onChange,
-}: { label: string; unit: string; min: number; max: number; value: number; onChange: (v: number) => void }) {
+  label,
+  unit,
+  min,
+  max,
+  value,
+  onChange,
+}: {
+  label: string;
+  unit: string;
+  min: number;
+  max: number;
+  value: number;
+  onChange: (v: number) => void;
+}) {
   const pct = ((value - min) / (max - min)) * 100;
   return (
     <label className="block">
       <div className="mb-2 flex items-baseline justify-between">
         <span className="text-sm text-foreground">{label}</span>
         <span className="font-mono text-sm tabular-nums text-primary">
-          <span key={value} className="inline-block animate-scale-in">{value}</span><span className="ml-1 text-[10px] text-muted-foreground">{unit}</span>
+          <span key={value} className="inline-block animate-scale-in">
+            {value}
+          </span>
+          <span className="ml-1 text-[10px] text-muted-foreground">{unit}</span>
         </span>
       </div>
       <input

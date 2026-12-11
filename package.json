@@ -1,6 +1,31 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "project-neura",
+  "version": "0.1.0",
+  "description": "AI-based Student Performance Prediction System built with TanStack Start, React 19, and Tailwind CSS v4.",
   "private": true,
+  "license": "MIT",
+  "author": "Harshit Tripathi",
+  "homepage": "https://github.com/Harshit-888/Project-Neura#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Harshit-888/Project-Neura.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Harshit-888/Project-Neura/issues"
+  },
+  "keywords": [
+    "student-performance",
+    "machine-learning",
+    "random-forest",
+    "tanstack-start",
+    "react",
+    "typescript",
+    "tailwindcss",
+    "education-analytics"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "sideEffects": false,
   "type": "module",
   "scripts": {
@@ -8,8 +33,10 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -63,7 +90,7 @@
     "tw-animate-css": "^1.3.4",
     "vaul": "^1.1.2",
     "vite-tsconfig-paths": "^6.0.2",
-    "zod": "^3.24.2"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",

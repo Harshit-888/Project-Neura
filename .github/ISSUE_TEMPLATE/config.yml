@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Report
+    url: https://github.com/Harshit-888/Project-Neura/security/advisories/new
+    about: Privately report security vulnerabilities without opening a public issue.
+  - name: Project Documentation
+    url: https://github.com/Harshit-888/Project-Neura#readme
+    about: Browse architecture, prediction methodology, and deployment guides.
